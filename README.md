@@ -176,6 +176,8 @@ PUBLIC_URL=http://localhost:8000 OWNER_PASSWORD=dev-password-123456 DATA_DIR=./d
 
 ## 依存パッケージの更新
 
+Dependabot は Python のマイナー／メジャー更新（3.13 → 3.15 など）を提案しません。CI のテストが 3.13 で動いているためです。上げるときは、CI の `python-version`、ロックファイルの `--python-version`、Dockerfile の `FROM` を同じ PR で揃えてください。`python:3.13-slim` のダイジェスト更新（パッチ・セキュリティ修正）は引き続き届きます。
+
 ロックファイルはハッシュ付きです。`pyproject.toml` を変えたら再生成してください（CI が不一致を検出します）。
 
 ```bash

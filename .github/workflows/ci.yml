@@ -53,8 +53,12 @@ jobs:
       - name: Known vulnerabilities in runtime dependencies
         run: pip-audit -r requirements.lock --require-hashes --disable-pip --strict
       - name: Lock files match pyproject.toml
+        # Seeded with the committed lock so its pins are kept as preferences: this fails when
+        # pyproject.toml needs something the lock does not provide, not merely because a
+        # dependency published a new release (updates come through Dependabot).
         run: |
           pip install uv==0.11.32
+          cp requirements.lock /tmp/req.lock
           uv pip compile pyproject.toml --generate-hashes --python-version 3.13 \
             --python-platform x86_64-manylinux_2_28 -o /tmp/req.lock -q
           diff <(grep -E '^[a-z]' requirements.lock) <(grep -E '^[a-z]' /tmp/req.lock)

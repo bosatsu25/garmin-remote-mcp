@@ -10,3 +10,10 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Stay on the Python minor release the test suite runs on (CI: 3.13).
+      # Digest updates for python:3.13-slim (patch and security releases) still arrive.
+      # Moving to a newer minor is a deliberate change: update CI, the lock files
+      # (--python-version) and the Dockerfile together so tests run on what ships.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
